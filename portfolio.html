@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Eliott Bourdon--Novellas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #2c3e50;
+            --color-secondary: #008080; /* Teal pour profil Data/AGED */
+            --color-accent: #3498db;
+            --color-bg: #ffffff;
+            --color-text: #2c3e50;
+            --color-light: #ecf0f1;
+            --color-border: #bdc3c7;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Work Sans', sans-serif;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-logo:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+            margin-top: 70px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 128, 128, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-greeting {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            font-weight: 300;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #005f5f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 128, 128, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .hero-image {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Section Styling */
+        section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--color-secondary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: var(--spacing-lg);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Competences Grid */
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .competence-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competence-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--color-secondary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .competence-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .competence-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .competence-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .competence-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .competence-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .competence-description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .competence-projects {
+            margin-top: var(--spacing-sm);
+            padding-top: var(--spacing-sm);
+            border-top: 1px solid var(--color-light);
+        }
+
+        .competence-projects-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .competence-projects-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .project-link {
+            font-size: 0.85rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            padding: 0.3rem 0.8rem;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .project-content {
+            padding: var(--spacing-md);
+        }
+
+        .project-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .project-description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .tech-tag {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--color-light);
+            color: var(--color-primary);
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .project-competences {
+            padding-top: var(--spacing-sm);
+            border-top: 1px solid var(--color-light);
+        }
+
+        .project-competences-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .competence-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .competence-tag {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 128, 128, 0.1);
+            color: var(--color-secondary);
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .competence-tag:hover {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        /* Contact Section Simplified */
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            display: inline-block;
+            width: 100%;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            margin-top: var(--spacing-md);
+        }
+
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            background: #f8f9fa;
+            color: var(--color-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid var(--color-border);
+            width: 100%;
+            max-width: 400px;
+            justify-content: center;
+        }
+
+        .contact-button:hover {
+            background: var(--color-secondary);
+            color: white;
+            border-color: var(--color-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-md);
+            text-align: center;
+            margin-top: var(--spacing-xl);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1.5rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 250px;
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .competences-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <div class="nav-container">
+            <a href="#accueil" class="nav-logo">Eliott Bourdon--Novellas</a>
+            <ul class="nav-menu">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#competences" class="nav-link">Compétences</a></li>
+                <li><a href="#projets" class="nav-link">Projets</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting">Bonjour, je suis</p>
+                <h1 class="hero-title">Eliott Bourdon--Novellas</h1>
+                <p class="hero-subtitle">Étudiant BUT Informatique (AGED) & Data Analyst</p>
+                <p class="hero-description">
+                    Spécialisé dans l'administration, la gestion et l'exploitation des données. Fort de compétences en <strong>Business Intelligence</strong>, en <strong>Développement</strong> et en <strong>Data Science</strong>, je transforme les données brutes en solutions décisionnelles concrètes.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projets" class="btn btn-primary">Voir mes réalisations</a>
+                    <a href="CV Eliott Bourdon--Novellas.pdf" download class="btn btn-secondary">Télécharger mon CV</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <img src="Photo.jpeg" alt="Eliott Bourdon--Novellas" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <section id="competences">
+        <h2 class="section-title">Mes Compétences</h2>
+        <p class="section-subtitle">
+            Mon parcours en BUT Informatique parcours AGED est structuré autour de 6 compétences clés, que j'ai pu valider à travers mes projets académiques et expériences professionnelles.
+        </p>
+        
+        <div class="competences-grid">
+            <div class="competence-card" id="comp-realiser">
+                <div class="competence-header">
+                    <div class="competence-icon">1</div>
+                    <h3 class="competence-title">Réaliser un développement d'application</h3>
+                </div>
+                <p class="competence-description">
+                    Conception, codage et test d'applications informatiques. Maîtrise des langages Java et C pour le logiciel, et de React (Vite) / Javascript pour le web. Mise en œuvre de l'architecture MVC.
+                </p>
+                <div class="competence-projects">
+                    <p class="competence-projects-title">Projets associés :</p>
+                    <div class="competence-projects-list">
+                        <a href="#projet-convex" class="project-link">Convex.city</a>
+                        <a href="#projet-immo" class="project-link">App Gestion Immo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competence-card" id="comp-optimiser">
+                <div class="competence-header">
+                    <div class="competence-icon">2</div>
+                    <h3 class="competence-title">Optimiser des applications informatiques</h3>
+                </div>
+                <p class="competence-description">
+                    Analyse des performances et choix de structures de données adaptées. Utilisation d'algorithmes de Machine Learning (clustering KMeans, régression) avec Python et Scikit-learn pour valoriser les données.
+                </p>
+                <div class="competence-projects">
+                    <p class="competence-projects-title">Projets associés :</p>
+                    <div class="competence-projects-list">
+                        <a href="#projet-nutrition" class="project-link">Analyse Données Nutritionnelles</a>
+                        <a href="#projet-immo" class="project-link">App Gestion Immo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competence-card" id="comp-administrer">
+                <div class="competence-header">
+                    <div class="competence-icon">3</div>
+                    <h3 class="competence-title">Administrer des systèmes informatiques</h3>
+                </div>
+                <p class="competence-description">
+                    Installation, configuration et sécurisation des services et bases de données. Gestion des utilisateurs et des droits d'accès sur des environnements Oracle et PostgreSQL.
+                </p>
+                <div class="competence-projects">
+                    <p class="competence-projects-title">Projets associés :</p>
+                    <div class="competence-projects-list">
+                        <a href="#projet-apex" class="project-link">Exploitation Statistique</a>
+                        <a href="#projet-nutrition" class="project-link">Analyse Données Nutritionnelles</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competence-card" id="comp-gerer">
+                <div class="competence-header">
+                    <div class="competence-icon">4</div>
+                    <h3 class="competence-title">Gérer des données de l'information</h3>
+                </div>
+                <p class="competence-description">
+                    Cœur de mon profil AGED. Conception de bases de données (MCD/MLD), nettoyage (ETL avec KNIME), requêtage SQL complexe et visualisation décisionnelle (Power BI).
+                </p>
+                <div class="competence-projects">
+                    <p class="competence-projects-title">Projets associés :</p>
+                    <div class="competence-projects-list">
+                        <a href="#projet-nutrition" class="project-link">Analyse Données Nutritionnelles</a>
+                        <a href="#projet-apex" class="project-link">Exploitation Statistique</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competence-card" id="comp-conduire">
+                <div class="competence-header">
+                    <div class="competence-icon">5</div>
+                    <h3 class="competence-title">Conduire un projet</h3>
+                </div>
+                <p class="competence-description">
+                    Planification et suivi de projets informatiques. Utilisation des méthodes agiles (SCRUM) et d'outils de gestion (Trello, GanttProject, MindView) pour respecter les délais et objectifs.
+                </p>
+                <div class="competence-projects">
+                    <p class="competence-projects-title">Projets associés :</p>
+                    <div class="competence-projects-list">
+                        <a href="#projet-immo" class="project-link">App Gestion Immo</a>
+                        <a href="#projet-convex" class="project-link">Convex.city</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competence-card" id="comp-collaborer">
+                <div class="competence-header">
+                    <div class="competence-icon">6</div>
+                    <h3 class="competence-title">Travailler dans une équipe informatique</h3>
+                </div>
+                <p class="competence-description">
+                    Collaboration active au sein d'une équipe technique. Communication fluide (français/anglais C1), partage de code, et adaptation aux dynamiques de groupe (équipes de 3 à 5 personnes).
+                </p>
+                <div class="competence-projects">
+                    <p class="competence-projects-title">Projets associés :</p>
+                    <div class="competence-projects-list">
+                        <a href="#projet-nutrition" class="project-link">Analyse Données Nutritionnelles</a>
+                        <a href="#projet-convex" class="project-link">Convex.city</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projets">
+        <h2 class="section-title">Mes Projets & Réalisations</h2>
+        <p class="section-subtitle">
+            Une sélection de projets académiques et professionnels illustrant l'application concrète de mes compétences techniques et transversales.
+        </p>
+        
+        <div class="projects-grid">
+            <div class="project-card" id="projet-convex">
+                <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    Stage
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Convex.city - Visualisation Mathématique</h3>
+                    <p class="project-meta">Stage • Toulouse INP-ENSIACET • 2025</p>
+                    <p class="project-description">
+                        Développement d'une application web permettant de visualiser les propriétés d'expressions mathématiques (convexité, monotonie). Réalisation en équipe de 3.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React (Vite)</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Nivo Charts</span>
+                    </div>
+                    <div class="project-competences">
+                        <p class="project-competences-title">Compétences mobilisées :</p>
+                        <div class="competence-tags">
+                            <a href="#comp-realiser" class="competence-tag">Réaliser un développement</a>
+                            <a href="#comp-collaborer" class="competence-tag">Travailler en équipe</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" id="projet-nutrition">
+                <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    Data
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Analyse Données Nutritionnelles</h3>
+                    <p class="project-meta">Projet Universitaire • Équipe de 5</p>
+                    <p class="project-description">
+                        Exploitation d'une base de données alimentaire. Nettoyage (ETL), création de modèles d'IA (clustering KMeans, régression) et visualisation interactive pour aide à la décision.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python (Scikit-learn)</span>
+                        <span class="tech-tag">KNIME</span>
+                        <span class="tech-tag">Power BI</span>
+                        <span class="tech-tag">SQL</span>
+                    </div>
+                    <div class="project-competences">
+                        <p class="project-competences-title">Compétences mobilisées :</p>
+                        <div class="competence-tags">
+                            <a href="#comp-gerer" class="competence-tag">Gérer des données</a>
+                            <a href="#comp-optimiser" class="competence-tag">Optimiser des applications</a>
+                            <a href="#comp-administrer" class="competence-tag">Administrer des systèmes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" id="projet-immo">
+                <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    App
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Application de Gestion Immobilière</h3>
+                    <p class="project-meta">Projet Universitaire • Méthode SCRUM</p>
+                    <p class="project-description">
+                        Conception complète d'une application : du modèle conceptuel (MCD) à l'interface graphique. Utilisation de l'architecture MVC et gestion du projet en méthode Agile.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">WindowBuilder</span>
+                        <span class="tech-tag">SQL (JDBC)</span>
+                        <span class="tech-tag">MVC</span>
+                    </div>
+                    <div class="project-competences">
+                        <p class="project-competences-title">Compétences mobilisées :</p>
+                        <div class="competence-tags">
+                            <a href="#comp-realiser" class="competence-tag">Réaliser un développement</a>
+                            <a href="#comp-conduire" class="competence-tag">Conduire un projet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" id="projet-apex">
+                <div class="project-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    Oracle
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Exploitation Statistique</h3>
+                    <p class="project-meta">Projet Universitaire • Binôme</p>
+                    <p class="project-description">
+                        Réalisation d'une application d'exploitation de données statistiques. Gestion des droits d'accès BDD et création d'interfaces de reporting intégrées.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Oracle APEX</span>
+                        <span class="tech-tag">PL/SQL</span>
+                        <span class="tech-tag">SQL Developer</span>
+                    </div>
+                    <div class="project-competences">
+                        <p class="project-competences-title">Compétences mobilisées :</p>
+                        <div class="competence-tags">
+                            <a href="#comp-administrer" class="competence-tag">Administrer des systèmes</a>
+                            <a href="#comp-gerer" class="competence-tag">Gérer des données</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">
+            À la recherche de nouvelles opportunités ou d'une collaboration ? N'hésitez pas à me contacter via mes réseaux ou par email.
+        </p>
+        
+        <div class="contact-container">
+            <div class="contact-card">
+                <div class="contact-links">
+                    <a href="mailto:eliott.bourdon.novellas@gmail.com" class="contact-button">
+                        📧 eliott.bourdon.novellas@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/eliott-bourdon-novellas-000a6b33b/" target="_blank" class="contact-button">
+                        💼 Profil LinkedIn
+                    </a>
+                    <a href="CV Eliott Bourdon--Novellas.pdf" download class="contact-button">
+                        📄 Télécharger mon CV (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="CV Eliott Bourdon--Novellas.pdf" download class="footer-link">📄 Télécharger mon CV</a>
+            <a href="https://www.linkedin.com/in/eliott-bourdon-novellas-000a6b33b/" target="_blank" class="footer-link">LinkedIn</a>
+            <a href="mailto:eliott.bourdon.novellas@gmail.com" class="footer-link">Email</a>
+        </div>
+        <p>&copy; 2026 Eliott Bourdon--Novellas. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
